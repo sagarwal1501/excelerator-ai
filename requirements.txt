@@ -1,6 +1,5 @@
 streamlit
 pandas
-csv
 datetime
 openai
 textstat
