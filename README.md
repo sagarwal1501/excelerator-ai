@@ -1,0 +1,1 @@
+Excelerator AI automates SMB seller workflows for creating product listings, marketing copy, and managing customer communications, delivering high-converting listings, ad content, and customer responses in minutes, so SMBs can scale without hiring a team.
