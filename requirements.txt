@@ -1,0 +1,7 @@
+streamlit
+pandas
+csv
+datetime
+io
+openai
+textstat

@@ -33,12 +33,7 @@ def bulk_upload_ui():
     if uploaded_file is not None:
         try:
             df = pd.read_csv(uploaded_file)
-            print(str(df))
-            # Validate columns
-#            if list(df.columns) != TEMPLATE_COLUMNS:
-#                st.error(f"❌ Invalid columns. Expected: {TEMPLATE_COLUMNS}")
-#                return
-
+ 
             # Validate row limit
             if len(df) > UPLOAD_LIMIT:
                 st.error(f"❌ Too many products! Limit is {UPLOAD_LIMIT}, but you uploaded {len(df)}.")

@@ -95,20 +95,6 @@ def calibrate(score, old_min=0.3, old_max=0.5, new_min=0.7, new_max=0.9):
     else:
         return new_min + (score - old_min) * (new_max - new_min) / (old_max - old_min)
 
-def quality_label(score: float):
-    """
-    Map numeric quality score into (emoji, label, color).
-    Returns (emoji, label, color).
-    """
-    if score >= 85:
-        return "✅", "Excellent", "green"
-    elif score >= 70:
-        return "🟢", "Good", "green"
-    elif score >= 50:
-        return "🟡", "Fair", "orange"
-    else:
-        return "🔴", "Poor", "red"
-    
 def evaluate_content_quality(title, description, enable_llm=False):
     """
     Master evaluator for product content.

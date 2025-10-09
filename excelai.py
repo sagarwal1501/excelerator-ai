@@ -89,19 +89,14 @@ def generate_ecommerce_copy(product_title, feature_bullets, tone="neutral", enab
 
     # Titles
     for t in structured_output["titles"]:
-#        s = score_copy(t, keywords=keywords, product_title=product_title, features=feature_bullets, enable_llm=enable_llm)
         s = evaluate_content_quality(t, " ".join(feature_bullets.split("\n")), enable_llm=enable_llm)
         scored["titles"].append({"text": t, "score": {
             "combined_score": round(s["final_score"] * 100, 1),  # scale 0–100
             **s["breakdown"]
         }})
-        print("Title: " + str(s["final_score"])+" "+ str(s["breakdown"]))
 
     # Descriptions (short + long)
     for d in structured_output["descriptions"]:
-#        s = score_copy(d, keywords=keywords, product_title=product_title, features=feature_bullets, enable_llm=enable_llm)
-        print("Old line: " + d + "END")
-#        if((d == "**Short Description:**") or (d == "**Short Product Description:**") or ("Description:**" in d)):
         if(("Description:**" in d) or (d == '')):
             scored["descriptions"].append({"text": d, "score": {}})
         else:
@@ -110,16 +105,9 @@ def generate_ecommerce_copy(product_title, feature_bullets, tone="neutral", enab
                 "combined_score": round(s["final_score"] * 100, 1),
                 **s["breakdown"]
             }})
-            print("New line: " + str(s["final_score"])+" "+ str(s["breakdown"]))
-#        else:
-#            scored["descriptions"].append({"text": d, "score": {
-#                "combined_score": round(s["final_score"] * 100, 1),
-#                **s["breakdown"]
-#            }})
 
     # Ads
     for a in structured_output["ads"]:
-#        s = score_copy(a, keywords=keywords, product_title=product_title, features=feature_bullets, enable_llm=enable_llm)
         s = evaluate_content_quality(product_title, a, enable_llm=enable_llm)
         scored["ads"].append({"text": a, "score": {
             "combined_score": round(s["final_score"] * 100, 1),  # scale 0–100
@@ -128,8 +116,6 @@ def generate_ecommerce_copy(product_title, feature_bullets, tone="neutral", enab
 
     # Attach overall SEO tag scoring
     seo_text = ", ".join(keywords)
-    print("SEO: "+seo_text)
-#    seo_score = score_copy(seo_text, keywords=keywords, product_title=product_title, features=feature_bullets, enable_llm=enable_llm)
     seo_score = evaluate_content_quality(product_title, " ".join(seo_text), enable_llm=enable_llm)
     scored["seo_tags"] = {"tags": keywords, "score": {
             "combined_score": round(seo_score["final_score"] * 100, 1),
